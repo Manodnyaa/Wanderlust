@@ -1,0 +1,76 @@
+<% layout("./layouts/boilerplate") %>
+<body>
+    <div class="row mt-3">
+        <div class="col-8 offset-2">
+    <h2>Listing Details :</h2>
+        </div>
+    <div class="card col-6 offset-2">
+        <img src="<%=l.image.url%>" class="card-img-top show-img" alt="listing_image">
+        <div class="card-body">
+            <h5 class="card-title"><b><%=l.title%></b></h5>
+            <i><%=l.owner.username%></i>
+            <p class="card-text"><%=l.description%><br>
+               &#8377; <%= l.price.toLocaleString("en-IN")%><br>
+                <%= l.location %><br>
+                <%= l.country %><br>
+                </p>
+             <% if(currUser && currUser._id.equals(l.owner._id)) { %>
+            <div class="btns">
+            <form method="get" action="/listings/<%=l._id%>/edit">
+                <button class="btn btn-dark edit-btn">Edit</button>
+            </form>
+               
+            <form method="post" action="/listings/<%=l._id%>/delete?_method=DELETE">
+                <button class="btn btn-dark delete-btn cols-1 offset-2">Delete</button>
+            </form>
+            </div>
+            <%}%>
+        </div>
+    </div>
+
+    
+    <div class="col-6 offset-2">
+        <%if(currUser) {%>
+        <h3>Leave a Review!</h3>
+        <form class="mb-4 mt-3 needs-validation" method="post" action="/listings/<%=l.id%>/reviews" novalidate>
+        
+        <label class="form-label">Ratings</label>
+        <input type="range" min="1" max="5" class="form-range" name="review[rating]"><br>
+        
+        <label class="form-label">Comments</label>
+        <input type="text" 
+        class="form-control" 
+        name="review[comment]" 
+        required>
+        
+        <div class="invalid-feedback">
+            Please add some reviews!
+        </div>
+        <br>
+        <button class="btn btn-outline-dark">Submit</button>
+        </form>
+        <%}%>
+
+        <hr/>
+
+        <h3>All Reviews</h3>
+        <div class="row">
+         <%for(review of l.reviews) {%>
+            <div class="card r col-5 ms-3 mb-3">
+                <div class="card-body ">
+                    <h5 class="card-title"><%=review.author.username%></h5>
+                    <p class="card-text"><%=review.comment%></p>
+                    <p class="card-text"><%=review.rating%> stars</p>
+                </div>
+                <form class="mb-3 " method="post" action="/listings/<%=l._id%>/reviews/<%=review._id%>?_method=delete">
+                    <button class="btn btn-sm btn-dark ">Delete</button>
+
+                </form>
+            </div>
+        <%}%>
+        </div>
+
+    </div>
+    
+    </div>
+</body>
