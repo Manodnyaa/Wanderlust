@@ -1,21 +1,52 @@
+<style>
+    .btn-search{
+      background-color:#fe424d;
+      color:#fff;
+      border-radius:25px;
+      padding:0 1rem 0 1 rem;
+    }
+    .btn-search:hover{
+      background-color:#fe424d;
+      color:#fff;
+    }
+    .inp-search{
+      border-radius:25px;
+      padding: 0.5rem 3rem 0.5rem 3rem;
+    }
+
+    .inp-text{
+      border-radius:25px;
+    }
+
+</style>
+
 <nav class="navbar navbar-expand-lg bg-body-light sticky-top">
   <div class="container-fluid">
-    <a class="navbar-brand" href="/"><i class="fa-solid fa-compass"></i></a>
+    <a class="navbar-brand" href="/listings"><i class="fa-solid fa-compass"></i></a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
       <div class="navbar-nav">
-        <a class="nav-link" href="/">Home</a>
-        <a class="nav-link" href="/listings">All Listings</a>
-        <a class="nav-link" href="/listings/new">Add new Listing</a>
+        <a class="nav-link" href="/listings">Explore</a>
+      </div>
+      <div class="navbar-nav ms-auto">
+        <form class="d-flex" role="search">
+          <div class="input-group">
+          <span class="input-group-text inp-text" id="basic-addon1"><i class="fa-solid fa-magnifying-glass"></i></span>
+          <input class="form-control me-2 inp-search" type="search" placeholder="Search Destinations" aria-label="Search"/>
+          </div>
+          <button class="btn btn-search" type="submit">Search</button>
+        </form>
       </div>
       <div class="navbar-nav ms-auto">
         <%if(!currUser){%>
-        <a class="nav-link" href="/user/signup">Sign Up</a>
-        <a class="nav-link" href="/user/login">Log In</a>
+        <a class="nav-link" href="/listings/new">Airbnb your home</a>
+        <a class="nav-link" href="/user/signup"><b>Sign Up</b></a>
+        <a class="nav-link" href="/user/login"><b>Log In</b></a>
         <%}%>
         <%if(currUser){%>
+        <a class="nav-link" href="/listings/new"><b>Airbnb your home</b></a>
         <a class="nav-link" href="/user/logout">Log Out</a>
         <%}%>
       </div>

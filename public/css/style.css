@@ -10,11 +10,11 @@ body{
 }
 .navbar{
     height: 5rem;
-    background-color:rgb(219, 200, 200);
+    background-color:#ebebeb;
 }
 
 .fa-compass{
-    color:red;
+    color: #fe424d;
     font-size:2rem;
 }
 

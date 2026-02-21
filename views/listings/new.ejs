@@ -5,7 +5,7 @@
             <br><br>
     <h2>Create new Listing</h2>
     <br>
-    <form method="POST" action="/listings" class="needs-validation" novalidate>
+    <form method="POST" action="/listings" class="needs-validation" enctype="multipart/form-data" novalidate>
 
         <div class="mb-3">
             <label for="title" class="form-label">Title</label>
@@ -21,13 +21,14 @@
             <textarea name="listing[description]" placeholder="enter description" class="form-control" required >
             </textarea>
         </div>
-
+        
         <div class="mb-3">
-            <label for="image" class="form-label">Image</label><br>
+            <label for="image" class="form-label">Upload Image</label><br>
             <input name="listing[image]" 
             placeholder="enter image URL/link" 
-            type="text"
+            type="file"
             class="form-control"
+            required
             />
         </div>
 
